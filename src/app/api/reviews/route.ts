@@ -85,6 +85,7 @@ export async function GET(req: Request) {
     }
 
     const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 8), 1), 20)
+    const countSnap = await db.collection(REVIEW_COLLECTION).count().get()
     let reviewQuery = db.collection(REVIEW_COLLECTION).orderBy("createdAt", "desc").limit(limit + 1)
     const cursor = url.searchParams.get("cursor")
     if (cursor) {
@@ -97,7 +98,7 @@ export async function GET(req: Request) {
       id: docItem.id,
       ...(docItem.data() as Record<string, unknown>),
     }))
-    return NextResponse.json({ success: true, reviews, nextCursor: snap.docs.length > limit ? reviewDocs[reviewDocs.length - 1]?.id || null : null })
+    return NextResponse.json({ success: true, reviews, nextCursor: snap.docs.length > limit ? reviewDocs[reviewDocs.length - 1]?.id || null : null, totalCount: countSnap.data().count })
   } catch (error) {
     console.error("[reviews][GET]", error)
     return NextResponse.json({ success: false, message: "Failed to load reviews" }, { status: 500 })

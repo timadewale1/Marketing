@@ -13,6 +13,7 @@ export async function GET(request: Request) {
     const cursor = url.searchParams.get("cursor")
     const { dbAdmin } = await initFirebaseAdmin()
     if (!dbAdmin) return NextResponse.json({ success: false, message: "Service unavailable" }, { status: 500 })
+    const countSnap = await dbAdmin.collection("withdrawalProofs").count().get()
     let query = dbAdmin.collection("withdrawalProofs").orderBy("createdAt", "desc").limit(pageSize + 1)
     if (cursor) {
       const cursorSnap = await dbAdmin.collection("withdrawalProofs").doc(cursor).get()
@@ -24,6 +25,7 @@ export async function GET(request: Request) {
       success: true,
       proofs: docs.map((item) => ({ id: item.id, ...(item.data() as Record<string, unknown>), createdAtMs: millis(item.data().createdAt) })),
       nextCursor: snap.docs.length > pageSize ? docs[docs.length - 1]?.id || null : null,
+      totalCount: countSnap.data().count,
     }, { headers: { "Cache-Control": "public, max-age=30, stale-while-revalidate=120" } })
   } catch (error) {
     console.error("[withdrawal-proofs][GET]", error)

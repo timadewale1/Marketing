@@ -408,6 +408,7 @@ export default function AdvertiserDashboard() {
       items: [
         { label: "Dashboard", path: "/advertiser", icon: LayoutDashboard },
         { label: "Tasks", path: "/advertiser/campaigns", icon: ListChecks },
+        { label: "Completed Tasks Proof", path: "/advertiser/completed-tasks", icon: ListChecks },
         {
           label: "Create Task",
           path: "/advertiser/create-campaign",
