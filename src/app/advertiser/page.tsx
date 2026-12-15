@@ -36,6 +36,8 @@ import {
   ListChecks,
   UserCircle,
   BriefcaseBusiness,
+  MessageSquareHeart,
+  Image as ImageIcon,
 } from "lucide-react";
 import Link from "next/link";
 import WhatsAppChatButton from "@/components/WhatsAppChatButton";
@@ -417,6 +419,7 @@ export default function AdvertiserDashboard() {
       title: "Wallet",
       items: [
         { label: "Wallet", path: "/advertiser/wallet", icon: WalletCards },
+        { label: "Withdrawal Proofs", path: "/advertiser/withdrawal-proofs", icon: ImageIcon },
         {
           label: "Purchase History",
           path: "/advertiser/purchases",
@@ -434,6 +437,7 @@ export default function AdvertiserDashboard() {
       title: "Account",
       items: [
         { label: "Referrals", path: "/advertiser/referrals", icon: Gift },
+        { label: "Reviews", path: "/advertiser/reviews", icon: MessageSquareHeart },
         {
           label: "Pamba Business Network",
           path: "/pamba-business-network",

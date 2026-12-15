@@ -298,6 +298,16 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    match /platformReviews/{reviewId} {
+      allow get, list: if signedIn();
+      allow write: if false;
+    }
+
+    match /withdrawalProofs/{proofId} {
+      allow get, list: if signedIn();
+      allow write: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

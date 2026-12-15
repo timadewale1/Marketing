@@ -25,6 +25,7 @@ import {
   MessageSquareHeart,
   GitBranch,
   BriefcaseBusiness,
+  Image as ImageIcon,
 } from "lucide-react";
 import { Bell, Megaphone } from "lucide-react";
 import toast from "react-hot-toast";
@@ -148,6 +149,11 @@ const NAVIGATION = [
     name: "Withdrawals",
     href: "/admin/withdrawals",
     icon: Wallet,
+  },
+  {
+    name: "Withdrawal Proofs",
+    href: "/admin/withdrawal-proofs",
+    icon: ImageIcon,
   },
 ];
 

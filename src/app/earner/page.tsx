@@ -41,6 +41,8 @@ import {
   Gift,
   LayoutDashboard,
   BriefcaseBusiness,
+  MessageSquareHeart,
+  Image as ImageIcon,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import WhatsAppChatButton from "@/components/WhatsAppChatButton";
@@ -424,6 +426,7 @@ export default function EarnerDashboard() {
       title: "Wallet",
       items: [
         { label: "Transactions", path: "/earner/transactions", icon: Wallet },
+        { label: "Withdrawal Proofs", path: "/earner/withdrawal-proofs", icon: ImageIcon },
         {
           label: "Purchase History",
           path: "/earner/purchases",
@@ -441,6 +444,7 @@ export default function EarnerDashboard() {
       title: "Account",
       items: [
         { label: "Referrals", path: "/earner/referrals", icon: Gift },
+        { label: "Reviews", path: "/earner/reviews", icon: MessageSquareHeart },
         {
           label: "Pamba Business Network",
           path: "/pamba-business-network",
