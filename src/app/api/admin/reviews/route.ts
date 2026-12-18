@@ -16,6 +16,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ success: false, message: "Firebase not initialized" }, { status: 500 })
     }
 
+    const totalCountSnap = await dbAdmin.collection("platformReviews").count().get()
     const query = dbAdmin.collection("platformReviews").orderBy("createdAt", "desc").limit(limit)
     const snap = await query.get()
     const reviews: Array<Record<string, unknown> & { id: string }> = snap.docs
@@ -32,7 +33,7 @@ export async function GET(req: Request) {
         return matchSearch && matchRole
       })
 
-    return NextResponse.json({ success: true, reviews })
+    return NextResponse.json({ success: true, reviews, totalCount: totalCountSnap.data().count })
   } catch (error) {
     console.error("[admin][reviews][GET]", error)
     return NextResponse.json({ success: false, message: "Failed to load reviews" }, { status: 500 })

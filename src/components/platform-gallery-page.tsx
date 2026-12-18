@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ChevronLeft, ChevronRight, Image as ImageIcon, MessageSquareHeart } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { readSessionPageCache, writeSessionPageCache } from "@/lib/session-page-cache"
@@ -18,10 +18,10 @@ export default function PlatformGalleryPage({ mode }: { mode: "proofs" | "review
   const load = async (nextCursor: string | null = null) => {
     setLoading(true)
     try {
-      const endpoint = mode === "proofs" ? `/api/withdrawal-proofs?limit=12${nextCursor ? `&cursor=${encodeURIComponent(nextCursor)}` : ""}` : mode === "reviews" ? `/api/reviews?mode=feed&limit=12${nextCursor ? `&cursor=${encodeURIComponent(nextCursor)}` : ""}` : `/api/completed-tasks?limit=12${nextCursor ? `&cursor=${encodeURIComponent(nextCursor)}` : ""}`
+      const endpoint = mode === "proofs" ? `/api/withdrawal-proofs?limit=12${nextCursor ? `&cursor=${encodeURIComponent(nextCursor)}` : ""}` : mode === "reviews" ? `/api/reviews?mode=feed&limit=12${nextCursor ? `&cursor=${encodeURIComponent(nextCursor)}` : ""}` : "/api/completed-tasks?countOnly=1"
       const result = await fetch(endpoint, { cache: "no-store" }).then((res) => res.json())
       if (!result.success) throw new Error(result.message || "Unable to load")
-      setItems(result.proofs || result.reviews || result.tasks || [])
+      setItems(mode === "completed" ? [] : (result.proofs || result.reviews || []))
       setTotalCount(Number(result.totalCount || 0))
       setCursor(result.nextCursor || null)
       if (!nextCursor) writeSessionPageCache(key, result.proofs || result.reviews || [])

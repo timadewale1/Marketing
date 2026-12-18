@@ -31,6 +31,7 @@ export default function AdminReviewsPage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [role, setRole] = useState("all")
+  const [totalCount, setTotalCount] = useState(0)
 
   const load = async () => {
     setLoading(true)
@@ -42,6 +43,7 @@ export default function AdminReviewsPage() {
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data?.success) throw new Error(data?.message || "Failed to load reviews")
       setReviews(data.reviews || [])
+      setTotalCount(Number(data.totalCount || 0))
     } catch (error) {
       console.error(error)
       toast.error(error instanceof Error ? error.message : "Failed to load reviews")
@@ -85,7 +87,7 @@ export default function AdminReviewsPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <MetricCard label="Reviews" value={reviews.length} hint="All loaded reviews" icon={Star} tone="amber" />
+        <MetricCard label="Reviews" value={totalCount} hint="Total reviews on the platform" icon={Star} tone="amber" />
         <MetricCard label="Visible roles" value={new Set(reviews.map((review) => review.role)).size} hint="Across platform roles" icon={Search} tone="blue" />
         <MetricCard label="Current filter" value={role === "all" ? "All" : role} hint={search ? `Search: ${search}` : "No search term"} icon={Trash2} tone="emerald" />
       </div>

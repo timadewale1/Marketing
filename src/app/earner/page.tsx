@@ -137,7 +137,6 @@ export default function EarnerDashboard() {
     let unsubWithdrawals: (() => void) | null = null;
     let unsubSubmissions: (() => void) | null = null;
     let unsubTransactions: (() => void) | null = null;
-    let unsubAvailableCampaigns: (() => void) | null = null;
 
     const unsub = auth.onAuthStateChanged(async (u) => {
       setAuthReady(true);
@@ -166,7 +165,6 @@ export default function EarnerDashboard() {
       unsubWithdrawals?.();
       unsubSubmissions?.();
       unsubTransactions?.();
-      unsubAvailableCampaigns?.();
 
       // Profile and stats
       unsubProfile = onSnapshot(doc(db, "earners", u.uid), (snap) => {
@@ -277,16 +275,16 @@ export default function EarnerDashboard() {
       const availableCampaignsQuery = query(
         collection(db, "campaigns"),
         where("status", "==", "Active"),
-        limit(1000),
+        limit(500),
       );
-      unsubAvailableCampaigns = onSnapshot(availableCampaignsQuery, (campaignsSnap) => {
+      void getDocs(availableCampaignsQuery).then((campaignsSnap) => {
         const count = campaignsSnap.docs.filter((campaignDoc) => {
           const data = campaignDoc.data();
           const costPerLead = Number(data.costPerLead || 0);
           return costPerLead > 0 && Number(data.budget || 0) >= costPerLead;
         }).length;
         setAvailableTaskCount(count);
-      });
+      }).catch((error) => console.error("Failed to load available task count", error));
 
       // Referrals
       void Promise.all([
@@ -361,7 +359,6 @@ export default function EarnerDashboard() {
       if (unsubWithdrawals) unsubWithdrawals();
       if (unsubSubmissions) unsubSubmissions();
       if (unsubTransactions) unsubTransactions();
-      if (unsubAvailableCampaigns) unsubAvailableCampaigns();
     };
   }, [router]);
 

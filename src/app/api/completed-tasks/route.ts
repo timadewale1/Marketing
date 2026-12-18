@@ -5,10 +5,13 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url)
     const pageSize = Math.min(Math.max(Number(url.searchParams.get("limit") || 12), 1), 24)
-    const cursor = url.searchParams.get("cursor")
     const { dbAdmin } = await initFirebaseAdmin()
     if (!dbAdmin) return NextResponse.json({ success: false, message: "Service unavailable" }, { status: 500 })
     const countSnap = await dbAdmin.collection("campaigns").where("status", "==", "Completed").count().get()
+    if (url.searchParams.get("countOnly") === "1") {
+      return NextResponse.json({ success: true, totalCount: countSnap.data().count }, { headers: { "Cache-Control": "public, max-age=30, stale-while-revalidate=120" } })
+    }
+    const cursor = url.searchParams.get("cursor")
     let query = dbAdmin.collection("campaigns").where("status", "==", "Completed").orderBy("updatedAt", "desc").limit(pageSize + 1)
     if (cursor) {
       const cursorSnap = await dbAdmin.collection("campaigns").doc(cursor).get()
